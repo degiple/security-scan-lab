@@ -24,10 +24,10 @@ app.get('/file', (req, res) => {
   fs.readFile(req.query.path, 'utf8', (err, data) => res.send(data));
 });
 
-// js/code-injection
+// js/code-injection — FIXED (RT-04 close_stale): replaced eval with a safe numeric parse.
 app.get('/calc', (req, res) => {
-  // eslint-disable-next-line no-eval
-  res.send(String(eval(req.query.expr)));
+  const n = Number(req.query.expr);
+  res.send(String(Number.isFinite(n) ? n : 0));
 });
 
 // js/clear-text-logging
