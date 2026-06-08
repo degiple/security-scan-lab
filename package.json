@@ -1,0 +1,10 @@
+{
+  "name": "security-scan-lab",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable test corpus for GitHub code/secret scanning E2E (degiple-lab). DO NOT deploy.",
+  "private": true,
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql": "^2.18.1"
+  }
+}
